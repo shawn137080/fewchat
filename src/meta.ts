@@ -14,7 +14,7 @@ const FB_GRAPH = "https://graph.facebook.com/v26.0";
 export const SCOPES = "instagram_business_basic,instagram_business_manage_messages,instagram_business_manage_comments";
 
 // Unified login's tokens are Facebook ones ("EAA..."); Instagram Login's start "IG". Checked on both live tokens 2026-11-27.
-export const unifiedToken = (token: string | null | undefined): boolean => Boolean(token?.startsWith("EAA"));
+export const unifiedToken = (token: string | null | undefined): boolean => Boolean(token && /^EA/.test(token)); // local fix 2026-11-28: Meta also issued a unified token starting "EAG" (was only "EAA")
 
 // The account's own id, which a Unified login token uses in place of "me" (the same id under both logins). One account
 // per install: every entry point sets it (src/index.ts) before any call.
